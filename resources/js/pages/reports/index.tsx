@@ -1,6 +1,6 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { ArrowBigDown, BarChart } from 'lucide-react';
-import { fmt, fmtShort } from '@/lib/utils';
+import { fmtShort } from '@/lib/utils';
 import type { SharedData } from '@/types';
 import { Button } from '@/components/ui/button';
 

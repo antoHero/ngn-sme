@@ -1,4 +1,4 @@
-import { Head, usePage, useForm, router } from '@inertiajs/react';
+import { Head, usePage, router } from '@inertiajs/react';
 import { useState, useCallback, useEffect } from 'react';
 import { Search, ShoppingBag, ShoppingBasket, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -173,6 +173,7 @@ function ReceiptOverlay({
     );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function PosPage({ recentSales: initialSales }: Props) {
     const { auth } = usePage<SharedData>().props;
     const bizName = auth.user?.business?.name ?? 'SwiftStock';
@@ -203,7 +204,7 @@ export default function PosPage({ recentSales: initialSales }: Props) {
     const [receipt, setReceipt] = useState<Sale | null>(null);
     const [checking, setChecking] = useState(false);
 
-    const { post } = useForm();
+    // const { post } = useForm();
 
     // Load products from Dexie on mount and whenever the app comes back online.
     //
