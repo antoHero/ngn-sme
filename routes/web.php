@@ -88,7 +88,6 @@ Route::middleware(['auth', 'verified', EnsureBusinessScope::class])->group(funct
     // ── JSON / AJAX endpoints ──────────────────────────────────────
     Route::prefix('api')->name('api.')->group(function () {
 
-
         // Reports (JSON for dynamic date picks)
 
         // Offline Sync

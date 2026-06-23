@@ -38,19 +38,19 @@ class SubscriptionController extends Controller
             $plan = config("billing.plans.{$request->plan}");
 
             $subscription->update([
-                'plan'   => $request->plan,
-                'since'  => now()->toDateString(),
+                'plan' => $request->plan,
+                'since' => now()->toDateString(),
                 'status' => 'active',
             ]);
 
             if ($plan['price'] > 0) {
                 SubscriptionPayment::create([
-                    'id'              => Str::uuid(),
+                    'id' => Str::uuid(),
                     'subscription_id' => $subscription->id,
-                    'plan'            => $request->plan,
-                    'amount'          => $plan['price'],
-                    'payment_date'    => now()->toDateString(),
-                    'status'          => 'paid',
+                    'plan' => $request->plan,
+                    'amount' => $plan['price'],
+                    'payment_date' => now()->toDateString(),
+                    'status' => 'paid',
                 ]);
             }
 

@@ -26,13 +26,13 @@ class BranchController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name'    => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:100'],
             'address' => ['nullable', 'string', 'max:255'],
         ]);
 
         try {
             Branch::create([
-                'id'          => Str::uuid(),
+                'id' => Str::uuid(),
                 'business_id' => $request->user()->business_id,
                 ...$data,
             ]);

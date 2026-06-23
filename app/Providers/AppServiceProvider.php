@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Fortify\Contracts\PasswordResetResponse as PasswordResetResponseContract;
+use Symfony\Component\HttpFoundation\Response;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,8 +19,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Redirect to success page after password reset instead of dashboard
         $this->app->bind(PasswordResetResponseContract::class, function () {
-            return new class implements PasswordResetResponseContract {
-                public function toResponse($request): \Symfony\Component\HttpFoundation\Response
+            return new class implements PasswordResetResponseContract
+            {
+                public function toResponse($request): Response
                 {
                     return redirect()->route('password.reset.success');
                 }

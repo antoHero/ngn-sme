@@ -9,7 +9,6 @@ use App\Domains\Inventory\Models\Product;
 use App\Domains\Sales\Models\Sale;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -24,8 +23,6 @@ class DashboardController extends Controller
             ->with('items')
             ->whereDate('transacted_at', $today)
             ->get();
-
-
 
         $lowStock = Product::forBusiness($bizId)
             ->whereRaw('quantity <= low_stock_threshold')

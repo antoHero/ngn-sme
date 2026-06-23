@@ -26,14 +26,14 @@ class StaffController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name'  => ['required', 'string', 'max:100'],
-            'role'  => ['required', 'in:cashier,manager'],
+            'name' => ['required', 'string', 'max:100'],
+            'role' => ['required', 'in:cashier,manager'],
             'phone' => ['nullable', 'string', 'max:20'],
         ]);
 
         try {
             StaffProfile::create([
-                'id'          => Str::uuid(),
+                'id' => Str::uuid(),
                 'business_id' => $request->user()->business_id,
                 ...$data,
             ]);

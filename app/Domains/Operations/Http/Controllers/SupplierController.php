@@ -26,15 +26,15 @@ class SupplierController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name'        => ['required', 'string', 'max:120'],
-            'contact'     => ['nullable', 'string', 'max:20'],
-            'category'    => ['nullable', 'string', 'max:60'],
+            'name' => ['required', 'string', 'max:120'],
+            'contact' => ['nullable', 'string', 'max:20'],
+            'category' => ['nullable', 'string', 'max:60'],
             'outstanding' => ['nullable', 'numeric', 'min:0'],
         ]);
 
         try {
             Supplier::create([
-                'id'          => Str::uuid(),
+                'id' => Str::uuid(),
                 'business_id' => $request->user()->business_id,
                 ...$data,
             ]);

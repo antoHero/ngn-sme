@@ -21,13 +21,13 @@ class ProductController extends Controller
     public function index(Request $request): Response
     {
         $user = $request->user();
-        $service  = InventoryService::forBusiness($user->business_id);
+        $service = InventoryService::forBusiness($user->business_id);
 
         // Team count drives the multi-user confirmation step on the frontend.
         $teamCount = User::where('business_id', $user->business_id)->count();
 
         return Inertia::render('inventory/index', [
-            'products'   => $service->all(),
+            'products' => $service->all(),
             'team_count' => $teamCount,
         ]);
     }

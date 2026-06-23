@@ -25,6 +25,4 @@ class ReportController extends Controller
             'to' => Carbon::parse($to)->toDateString(),
         ]);
     }
-
-
 }

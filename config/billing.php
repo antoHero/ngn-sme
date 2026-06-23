@@ -33,7 +33,7 @@ return [
                 'advanced_analytics' => false,
                 'api_access' => false,
                 'account_manager' => false,
-                'mulitple_branches' => false
+                'mulitple_branches' => false,
             ],
             'perks' => [
                 'Basic inventory',
@@ -44,7 +44,7 @@ return [
                 '1 branch',
                 'Up to 50 Products',
                 'Email Support',
-                'Barcode Scanning'
+                'Barcode Scanning',
             ],
         ],
 
@@ -60,7 +60,7 @@ return [
                 'staff' => 5,
                 'branches' => 3,
                 'pnl_per_week' => 4,
-                'skus' => 100
+                'skus' => 100,
             ],
             'features' => [
                 'customer_records' => true,
@@ -85,7 +85,7 @@ return [
                 'Priority support',
                 'AI Scan Engine',
                 'Up to 100 Products',
-                'Priority Support'
+                'Priority Support',
             ],
         ],
 
@@ -101,7 +101,7 @@ return [
                 'staff' => PHP_INT_MAX,
                 'branches' => PHP_INT_MAX,
                 'pnl_per_week' => PHP_INT_MAX,
-                'skus' => PHP_INT_MAX
+                'skus' => PHP_INT_MAX,
             ],
             'features' => [
                 'customer_records' => true,
@@ -114,7 +114,7 @@ return [
                 'advanced_analytics' => true,
                 'api_access' => true,
                 'account_manager' => true,
-                'custom_integration' => true
+                'custom_integration' => true,
             ],
             'perks' => [
                 'Everything in Growth',
@@ -126,7 +126,7 @@ return [
                 'Advanced Analytics',
                 'API Access',
                 'Custom Integrations',
-                'Unlimited Products'
+                'Unlimited Products',
             ],
         ],
     ],
